@@ -1,0 +1,30 @@
+{
+  "name": "four_joint_straight_rl",
+  "ajoint": 22.0,
+  "freq": 1.096349,
+  "wavelength": 1.6275,
+  "amp_scales": [
+    1.1,
+    1.05,
+    1.15,
+    1.3
+  ],
+  "phase_lags": [
+    0.678072,
+    0.673971,
+    0.647526
+  ],
+  "joint_bias": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "source": {
+    "type": "ppo_4joint_free_swim_policy_rerun_mean",
+    "num_joints": 4,
+    "model": "C:\\Download\\00Important_File\\00eel_robot_project\\robot-eel-4joint-main\\mujoco_simulation\\outputs\\eel_train_gui\\08_eval_log_dir\\eel_train_gui_eval\\best_model\\best_model.zip",
+    "steady_state_samples": 400,
+    "target_speed": 0.17
+  }
+}
