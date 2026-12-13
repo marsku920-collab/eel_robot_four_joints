@@ -34,7 +34,7 @@ $$r = -100(\bar{v}_x - 0.17)^2 - 0.08f^2 - 20 y^2 - 8 \psi^2 + r_{\text{bound}}$
 | 新增項目 | 程式碼變數與數值 | 修改原因 |
 | :--- | :--- | :--- |
 | **側向位移懲罰** | `y_error_weight = 20.0`<br>`reward_y = -20.0 * (y_pos ** 2)` | 迫使 PPO 策略將游動軌跡維持在 $Y = 0$ 中心線上，防止側向飄移。 |
-| **偏航角懲罰** | `yaw_error_weight = 8.0`<br>`reward_yaw = -8.0 * (yaw ** 2)` | 在車頭（`base_link`）剛開始歪斜時即給予扣分，提前抑制轉向趨勢。 |
+| **偏航角懲罰** | `yaw_error_weight = 8.0`<br>`reward_yaw = -8.0 * (yaw ** 2)` | 在魚頭（`base_link`）剛開始歪斜時即給予扣分，提前抑制轉向趨勢。 |
 | **穩態獎勵加總** | `reward = reward_forward + reward_energy + reward_y + reward_yaw` | 將兩項新懲罰正式納入 `steady_state` 總獎勵計算，並輸出至 `info` 供監控。 |
 
 ---
