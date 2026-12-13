@@ -1,0 +1,92 @@
+<mujoco model="eel_urdf">
+  <compiler angle="radian" meshdir="eel_urdf/meshes/"/>
+  <option timestep="0.001" density="998" viscosity="0.001" integrator="RK4"/>
+  <visual>
+    <global offwidth="1920" offheight="1080"/>
+    <quality shadowsize="0"/>
+    <map fogstart="1" fogend="5"/>
+    <rgba fog="0 0.5 0.8 1"/>
+  </visual>
+  <default class="main">
+    <default class="eel_collision_fluid">
+      <geom contype="2" fluidshape="ellipsoid" fluidcoef="0.4 0 0.5 0.5 0.5" rgba="1 0 0 1"/>
+    </default>
+  </default>
+  <asset>
+    <texture type="2d" name="texplane" builtin="checker" mark="cross" rgb1="0.2 0.3 0.4" rgb2="0.1 0.15 0.2" markrgb="0.8 0.8 0.8" width="512" height="512"/>
+    <material name="matplane" texture="texplane" texuniform="true" texrepeat="4 4" reflectance="0.5"/>
+    <material name="water_visual_mat" specular="0" shininess="0" rgba="0 0.4 0.9 0.2"/>
+    <material name="wall_brown_mat" specular="0" shininess="0" reflectance="0.02" rgba="0.25 0.18 0.1 1"/>
+    <material name="eel_mat" specular="0.35" shininess="0.4" reflectance="0.2" rgba="0.79216 0.81961 0.93333 1"/>
+    <material name="joint_marker_red" specular="0" shininess="0" rgba="1 0 0 1"/>
+    <mesh name="base_link_mesh" file="base_link.STL"/>
+    <mesh name="servo1_mesh" file="servo1.STL"/>
+    <mesh name="servo2_mesh" file="servo2.STL"/>
+    <mesh name="servo3_mesh" file="servo3.STL"/>
+    <mesh name="servo4_mesh" file="servo6.STL"/>
+  </asset>
+  <worldbody>
+    <geom name="floor" size="10 10 0.1" pos="0 0 -0.5" type="plane" material="matplane"/>
+    <geom name="water_surface" size="9.95 9.95 0.01" type="plane" contype="0" conaffinity="0" group="1" material="water_visual_mat"/>
+    <geom name="course_bottom" size="0.006 10" pos="0 -10 0.01" quat="0.707107 0 -0.707107 0" type="capsule" contype="0" conaffinity="0" group="1" rgba="1 0.15 0.05 0.9"/>
+    <geom name="course_right" size="0.006 10" pos="10 0 0.01" quat="0.707107 0.707107 0 0" type="capsule" contype="0" conaffinity="0" group="1" rgba="1 0.15 0.05 0.9"/>
+    <geom name="course_top" size="0.006 10" pos="0 10 0.01" quat="0.707107 0 0.707107 0" type="capsule" contype="0" conaffinity="0" group="1" rgba="1 0.15 0.05 0.9"/>
+    <geom name="course_left" size="0.006 10" pos="-10 0 0.01" quat="0.707107 -0.707107 0 0" type="capsule" contype="0" conaffinity="0" group="1" rgba="1 0.15 0.05 0.9"/>
+    <geom name="wall_bottom" size="10.03 0.03 0.08" pos="0 -10.03 -0.02" type="box" contype="0" conaffinity="0" material="wall_brown_mat"/>
+    <geom name="wall_top" size="10.03 0.03 0.08" pos="0 10.03 -0.02" type="box" contype="0" conaffinity="0" material="wall_brown_mat"/>
+    <geom name="wall_left" size="0.03 10.03 0.08" pos="-10.03 0 -0.02" type="box" contype="0" conaffinity="0" material="wall_brown_mat"/>
+    <geom name="wall_right" size="0.03 10.03 0.08" pos="10.03 0 -0.02" type="box" contype="0" conaffinity="0" material="wall_brown_mat"/>
+    <geom name="start_marker" size="0.025" pos="0 0 0.02" contype="0" conaffinity="0" group="1" rgba="0 1 0 0.9"/>
+    <light pos="0 0 5" dir="0 0 -1" directional="true" diffuse="0.6 0.6 0.6" specular="0.15 0.15 0.15"/>
+    <light pos="6 6 1" dir="0 0 -1" diffuse="0.15 0.2 0.25" specular="0 0 0"/>
+    <light pos="-6 0 1" dir="0 0 -1" diffuse="0.25 0.25 0.3" specular="0 0 0"/>
+    <body name="base_link" pos="0.65 -0.35 -0.02">
+      <inertial pos="0.062748 0 0.00026796" quat="0.499741 0.500259 0.500259 0.499741" mass="0.275" diaginertia="0.000322794 0.000314941 0.000142506"/>
+      <joint name="root_x" pos="0 0 0" axis="1 0 0" type="slide" limited="false" armature="0.01" damping="0.1"/>
+      <joint name="root_y" pos="0 0 0" axis="0 1 0" type="slide" limited="false" armature="0.01" damping="0.1"/>
+      <joint name="root_z_rot" pos="0 0 0" axis="0 0 1" limited="false" armature="0.01" damping="0.001"/>
+      <geom name="base_link_collision" class="eel_collision_fluid" type="mesh" mesh="base_link_mesh"/>
+      <geom name="base_link_visual" type="mesh" contype="0" conaffinity="0" group="1" material="eel_mat" mesh="base_link_mesh"/>
+      <body name="servo1" pos="-0.035 0 0.025706">
+        <inertial pos="-0.01159 -6.9584e-08 -0.025118" quat="0.501741 0.498245 0.498253 0.501749" mass="0.11323" diaginertia="6.3328e-05 5.96201e-05 3.61679e-05"/>
+        <joint name="servo1" pos="0 0 0" axis="0 0 -1" range="-1.5 1.5" actuatorfrcrange="-10 10" armature="0.05" damping="1.5"/>
+        <geom name="servo1_joint_marker" size="0.008" contype="0" conaffinity="0" group="2" material="joint_marker_red"/>
+        <geom name="servo1_collision" class="eel_collision_fluid" type="mesh" mesh="servo1_mesh"/>
+        <geom name="servo1_visual" type="mesh" contype="0" conaffinity="0" group="1" material="eel_mat" mesh="servo1_mesh"/>
+        <body name="servo2" pos="-0.072 0 0">
+          <inertial pos="-0.01159 -6.9584e-08 -0.025118" quat="0.501741 0.498245 0.498253 0.501749" mass="0.11323" diaginertia="6.3328e-05 5.96201e-05 3.61679e-05"/>
+          <joint name="servo2" pos="0 0 0" axis="0 0 -1" range="-1.5 1.5" actuatorfrcrange="-10 10" armature="0.05" damping="1.5"/>
+          <geom name="servo2_joint_marker" size="0.008" contype="0" conaffinity="0" group="2" material="joint_marker_red"/>
+          <geom name="servo2_collision" class="eel_collision_fluid" type="mesh" mesh="servo2_mesh"/>
+          <geom name="servo2_visual" type="mesh" contype="0" conaffinity="0" group="1" material="eel_mat" mesh="servo2_mesh"/>
+          <body name="servo3" pos="-0.072 0 0">
+            <inertial pos="-0.01159 -6.9584e-08 -0.025118" quat="0.501741 0.498245 0.498253 0.501749" mass="0.11323" diaginertia="6.3328e-05 5.96201e-05 3.61679e-05"/>
+            <joint name="servo3" pos="0 0 0" axis="0 0 -1" range="-1.5 1.5" actuatorfrcrange="-10 10" armature="0.05" damping="1.5"/>
+            <geom name="servo3_joint_marker" size="0.008" contype="0" conaffinity="0" group="2" material="joint_marker_red"/>
+            <geom name="servo3_collision" class="eel_collision_fluid" type="mesh" mesh="servo3_mesh"/>
+            <geom name="servo3_visual" type="mesh" contype="0" conaffinity="0" group="1" material="eel_mat" mesh="servo3_mesh"/>
+            <body name="servo4" pos="-0.072 0 0">
+              <inertial pos="-0.013811 0 -0.025129" quat="0.501691 0.498303 0.498303 0.501691" mass="0.11626" diaginertia="8.4443e-05 8.15131e-05 3.51009e-05"/>
+              <joint name="servo4" pos="0 0 0" axis="0 0 -1" range="-1.5 1.5" actuatorfrcrange="-10 10" armature="0.05" damping="1.5"/>
+              <geom name="servo4_joint_marker" size="0.008" contype="0" conaffinity="0" group="2" material="joint_marker_red"/>
+              <geom name="servo4_collision" class="eel_collision_fluid" type="mesh" mesh="servo4_mesh"/>
+              <geom name="servo4_visual" type="mesh" contype="0" conaffinity="0" group="1" material="eel_mat" mesh="servo4_mesh"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="base_link" body2="servo1"/>
+    <exclude body1="servo1" body2="servo2"/>
+    <exclude body1="servo2" body2="servo3"/>
+    <exclude body1="servo3" body2="servo4"/>
+  </contact>
+  <actuator>
+    <general joint="servo1" biastype="affine" gainprm="100" biasprm="0 -100"/>
+    <general joint="servo2" biastype="affine" gainprm="100" biasprm="0 -100"/>
+    <general joint="servo3" biastype="affine" gainprm="100" biasprm="0 -100"/>
+    <general joint="servo4" biastype="affine" gainprm="100" biasprm="0 -100"/>
+  </actuator>
+</mujoco>
