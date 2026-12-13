@@ -1,0 +1,79 @@
+{
+  "name": "four_joint_turn_right_r04",
+  "ajoint": 22.0,
+  "freq": 1.0,
+  "wavelength": 1.6275,
+  "amp_scales": [
+    1.1,
+    1.05,
+    1.15,
+    1.3
+  ],
+  "phase_lags": [
+    0.614439,
+    0.614439,
+    0.614439
+  ],
+  "joint_bias": [
+    -0.34980349339544775,
+    -0.34907371796667575,
+    -0.34640308920294044,
+    -0.17607524756342172
+  ],
+  "source": {
+    "type": "best_policy_rerun_mean_fixed_gait_4joint",
+    "num_joints": 4,
+    "model": "outputs\\turn_right_yaw045_r04\\08_eval_log_dir\\turn_right_yaw045_r04_eval\\best_model\\best_model.zip",
+    "strategy": "policy-rerun-mean",
+    "turn_direction": "right",
+    "target_yaw_rate": -0.45,
+    "target_radius": 0.4,
+    "policy_rerun_csv": "outputs\\turn_right_yaw045_r04\\04_gait_json\\four_joint_turn_right_r04_policy_rerun_trajectory.csv",
+    "steady_action_count": 400,
+    "steady_reward_mean": -0.356887463597491,
+    "steady_reward_min": -0.6034382805788867,
+    "steady_reward_max": -0.26351028758326633,
+    "env_config": {
+      "xml_path": "C:\\Download\\00Important_File\\00eel_robot_project\\robot-eel-4joint-main\\mujoco_simulation\\eel.xml",
+      "episode_seconds": 10.0,
+      "warmup_seconds": 2.0,
+      "control_dt": 0.02,
+      "fixed_frequency": 1.0,
+      "fixed_wavelength": 1.6275,
+      "fixed_ajoint": 0.3839724354387525,
+      "start_x": 0.0,
+      "start_y": 0.0,
+      "turn_direction": "right",
+      "target_yaw_rate": 0.45,
+      "target_radius": 0.4,
+      "normalized_actions": true,
+      "fixed_amp_scales": [
+        1.1,
+        1.05,
+        1.15,
+        1.3
+      ],
+      "fixed_phase_lags": [
+        0.614439,
+        0.614439,
+        0.614439
+      ],
+      "action_mode": "bias_only",
+      "joint_bias_low": -0.35,
+      "joint_bias_high": 0.35,
+      "tail_amp_multiplier_low": 0.9,
+      "tail_amp_multiplier_high": 1.4,
+      "reward_average_seconds": 1.0,
+      "yaw_rate_source": "body",
+      "yaw_rate_weight": 1.2,
+      "radius_weight": 1.2,
+      "boundary_x_min": -10.0,
+      "boundary_x_max": 10.0,
+      "boundary_y": 10.0,
+      "wall_collision": false,
+      "root_x_damping_scale": 1.0,
+      "root_y_damping_scale": 1.0,
+      "root_yaw_damping_scale": 64.0
+    }
+  }
+}
